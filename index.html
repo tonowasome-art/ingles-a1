@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende inglés A1</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; }
+    header { background: #2980b9; color: #fff; padding: 1em; text-align: center; }
+    .container { max-width: 900px; margin: 2em auto; background: #fff; padding: 2em; border-radius: 8px; }
+    h2 { color: #2980b9; border-bottom: 1px solid #eee; }
+    section { margin-bottom: 2em; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.5em 0; }
+    .exercise, .game, .audio, .video, .comments { margin-top: 1em; }
+    textarea { width: 100%; padding: .5em; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #27ae60; color: #fff; border: none; padding: 0.5em 1em; border-radius: 4px; margin-top: .5em;}
+    button:hover { background: #219150; cursor: pointer; }
+    .themeSelector { margin-bottom: 1em; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aprende inglés nivel A1</h1>
+    <p>Temas, vocabulario y actividades para principiantes</p>
+  </header>
+  <div class="container">
+    <div class="themeSelector">
+      <label for="tema">Selecciona un tema: </label>
+      <select id="tema" onchange="mostrarTema()">
+        <option value="saludos">Saludos</option>
+        <option value="familia">Familia</option>
+        <option value="comida">Comida</option>
+        <option value="colores">Colores</option>
+        <option value="animales">Animales</option>
+        <option value="numeros">Números</option>
+        <option value="escuela">La escuela</option>
+      </select>
+    </div>
+    
+    <section id="saludos">
+      <h2>Saludos</h2>
+      <ul>
+        <li>[translate:Hello] = Hola</li>
+        <li>[translate:Good morning] = Buenos días</li>
+        <li>[translate:Good night] = Buenas noches</li>
+        <li>[translate:How are you?] = ¿Cómo estás?</li>
+      </ul>
+      <div class="audio">
+        <audio controls>
+          <source src="audio-saludos.mp3" type="audio/mp3">
+          Tu navegador no soporta audio.
+        </audio>
+        <p>[translate:Hello, good morning!]</p>
+      </div>
+      <div class="exercise">
+        <p>¿Cómo se dice "buenas noches" en inglés?</p>
+        <input type="text" id="saludoEjer" placeholder="Respuesta">
+        <button onclick="checkGreeting()">Verificar</button>
+        <p id="resSaludo"></p>
+      </div>
+      <div class="video">
+        <iframe width="350" height="180" src="https://www.youtube.com/embed/dG0QjMG7nqE" frameborder="0" allowfullscreen></iframe>
+        <p>Video fácil de saludos.</p>
+      </div>
+    </section>
+    
+    <section id="familia" class="hidden">
+      <h2>Familia</h2>
+      <ul>
+        <li>[translate:Mother] = Madre</li>
+        <li>[translate:Father] = Padre</li>
+        <li>[translate:Brother] = Hermano</li>
+        <li>[translate:Sister] = Hermana</li>
+      </ul>
+      <div class="audio">
+        <audio controls>
+          <source src="audio-familia.mp3" type="audio/mp3">
+        </audio>
+        <p>[translate:My mother is Anna.]</p>
+      </div>
+      <div class="exercise">
+        <p>¿Cómo se dice "hermana" en inglés?</p>
+        <input type="text" id="familiaEjer" placeholder="Respuesta">
+        <button onclick="checkFamily()">Verificar</button>
+        <p id="resFamilia"></p>
+      </div>
+    </section>
+    
+    <section id="comida" class="hidden">
+      <h2>Comida</h2>
+      <ul>
+        <li>[translate:Apple] = Manzana</li>
+        <li>[translate:Milk] = Leche</li>
+        <li>[translate:Bread] = Pan</li>
+        <li>[translate:Chicken] = Pollo</li>
+      </ul>
+      <div class="audio">
+        <audio controls>
+          <source src="audio-comida.mp3" type="audio/mp3">
+        </audio>
+        <p>[translate:I like bread and milk.]</p>
+      </div>
+      <div class="game">
+        <p>¿Cuál es la traducción de [translate:apple]?</p>
+        <button onclick="checkFood('manzana')">manzana</button>
+        <button onclick="checkFood('pollo')">pollo</button>
+        <button onclick="checkFood('pescado')">pescado</button>
+        <p id="resComida"></p>
+      </div>
+    </section>
+    
+    <section id="colores" class="hidden">
+      <h2>Colores</h2>
+      <ul>
+        <li>[translate:Red] = Rojo</li>
+        <li>[translate:Blue] = Azul</li>
+        <li>[translate:Green] = Verde</li>
+        <li>[translate:Yellow] = Amarillo</li>
+      </ul>
+      <div class="audio">
+        <audio controls>
+          <source src="audio-colores.mp3" type="audio/mp3">
+        </audio>
+        <p>[translate:My favourite color is blue.]</p>
+      </div>
+    </section>
+    
+    <section id="animales" class="hidden">
+      <h2>Animales</h2>
+      <ul>
+        <li>[translate:Cat] = Gato</li>
+        <li>[translate:Dog] = Perro</li>
+        <li>[translate:Bird] = Pájaro</li>
+        <li>[translate:Fish] = Pez</li>
+      </ul>
+    </section>
+
+    <section id="numeros" class="hidden">
+      <h2>Números</h2>
+      <ul>
+        <li>[translate:One] = Uno</li>
+        <li>[translate:Two] = Dos</li>
+        <li>[translate:Three] = Tres</li>
+        <li>[translate:Four] = Cuatro</li>
+      </ul>
+      <div class="game">
+        <p>¿Cómo se dice "cuatro" en inglés?</p>
+        <button onclick="checkNumber('four')">four</button>
+        <button onclick="checkNumber('five')">five</button>
+        <button onclick="checkNumber('three')">three</button>
+        <p id="resNumero"></p>
+      </div>
+    </section>
+
+    <section id="escuela" class="hidden">
+      <h2>La escuela</h2>
+      <ul>
+        <li>[translate:Teacher] = Maestro/a</li>
+        <li>[translate:Student] = Estudiante</li>
+        <li>[translate:Book] = Libro</li>
+        <li>[translate:Classroom] = Aula</li>
+      </ul>
+      <div class="exercise">
+        <p>¿Cómo se dice "libro" en inglés?</p>
+        <input type="text" id="escuelaEjer" placeholder="Respuesta">
+        <button onclick="checkSchool()">Verificar</button>
+        <p id="resEscuela"></p>
+      </div>
+    </section>
+    
+    <div class="comments">
+      <h2>Comentarios o preguntas</h2>
+      <textarea id="comentario" rows="3" placeholder="Escribe aquí tu comentario o pregunta..."></textarea>
+      <button onclick="enviarComentario()">Enviar</button>
+      <div id="comentarioList"></div>
+    </div>
+  </div>
+  <script>
+    function mostrarTema() {
+      let temas = ['saludos','familia','comida','colores','animales','numeros','escuela'];
+      let seleccionado = document.getElementById('tema').value;
+      temas.forEach(t => {
+        document.getElementById(t).classList.add('hidden');
+      });
+      document.getElementById(seleccionado).classList.remove('hidden');
+    }
+    // Ejercicios interactivos
+    function checkGreeting() {
+      let val = document.getElementById('saludoEjer').value.toLowerCase().trim();
+      let res = document.getElementById('resSaludo');
+      if(val === 'good night') {
+        res.textContent = "¡Correcto!";
+        res.style.color = "green";
+      } else {
+        res.textContent = "Incorrecto. Intenta otra vez.";
+        res.style.color = "red";
+      }
+    }
+    function checkFamily() {
+      let val = document.getElementById('familiaEjer').value.toLowerCase().trim();
+      let res = document.getElementById('resFamilia');
+      if(val === 'sister') {
+        res.textContent = "¡Correcto!";
+        res.style.color = "green";
+      } else {
+        res.textContent = "Incorrecto. Escribe la palabra en inglés.";
+        res.style.color = "red";
+      }
+    }
+    function checkFood(respuesta) {
+      let res = document.getElementById('resComida');
+      if(respuesta === 'manzana') {
+        res.textContent = "¡Muy bien!";
+        res.style.color = "green";
+      } else {
+        res.textContent = "Incorrecto. Prueba otra opción.";
+        res.style.color = "red";
+      }
+    }
+    function checkNumber(respuesta) {
+      let res = document.getElementById('resNumero');
+      if(respuesta === 'four') {
+        res.textContent = "¡Correcto!";
+        res.style.color = "green";
+      } else {
+        res.textContent = "Incorrecto. Escribe la palabra correcta.";
+        res.style.color = "red";
+      }
+    }
+    function checkSchool() {
+      let val = document.getElementById('escuelaEjer').value.toLowerCase().trim();
+      let res = document.getElementById('resEscuela');
+      if(val === 'book') {
+        res.textContent = "¡Correcto!";
+        res.style.color = "green";
+      } else {
+        res.textContent = "Incorrecto. Escribe la palabra en inglés.";
+        res.style.color = "red";
+      }
+    }
+    // Comentarios simples
+    function enviarComentario() {
+      const comentario = document.getElementById('comentario').value.trim();
+      if(comentario) {
+        const comentarioList = document.getElementById('comentarioList');
+        const nuevoComentario = document.createElement('p');
+        nuevoComentario.textContent = comentario;
+        comentarioList.appendChild(nuevoComentario);
+        document.getElementById('comentario').value = "";
+      }
+    }
+    // Mostrar tema inicial
+    window.onload = mostrarTema;
+  </script>
+</body>
+</html>
